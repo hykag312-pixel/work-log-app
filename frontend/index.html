@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>업무 일지 공유</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>업무 일지 공유</h1>
+      <p>여러 사람이 함께 기록하고 확인할 수 있는 MVP 화면입니다.</p>
+    </header>
+
+    <section class="panel">
+      <h2>로그인</h2>
+      <form id="login-form">
+        <input type="text" id="username" placeholder="이름 입력" required />
+        <button type="submit">로그인</button>
+      </form>
+      <p id="login-message"></p>
+    </section>
+
+    <section class="panel">
+      <h2>새 일지 작성</h2>
+      <form id="log-form">
+        <input type="text" id="log-user" placeholder="작성자" required />
+        <input type="date" id="log-date" required />
+        <input type="text" id="log-title" placeholder="업무 제목" required />
+        <textarea id="log-content" rows="4" placeholder="업무 내용"></textarea>
+        <button type="submit">저장</button>
+      </form>
+      <p id="form-message"></p>
+    </section>
+
+    <section class="panel">
+      <h2>업무 일지 목록</h2>
+      <div id="log-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
