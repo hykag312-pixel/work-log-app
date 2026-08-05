@@ -2,6 +2,7 @@ const http = require('http');
 const { URL } = require('url');
 const { getLogs, getNextId, addLog, reloadLogs } = require('./dataStore');
 const { getUsers, getUserSummary } = require('./adminRoutes');
+const { getAttachments, addAttachment, reloadAttachments } = require('./attachmentStore');
 
 const users = [
   { id: 1, name: '홍길동', role: 'admin' },
@@ -46,7 +47,14 @@ const server = http.createServer((req, res) => {
 
   if (req.method === 'GET' && url.pathname === '/logs') {
     reloadLogs();
-    sendJson(res, 200, { items: getLogs() });
+    reloadAttachments();
+    const logs = getLogs();
+    const attachments = getAttachments();
+    const items = logs.map(log => ({
+      ...log,
+      attachments: attachments.filter(item => item.logId === log.id),
+    }));
+    sendJson(res, 200, { items });
     return;
   }
 
@@ -83,6 +91,18 @@ const server = http.createServer((req, res) => {
           content: payload.content || '',
         };
         addLog(item);
+
+        if (Array.isArray(payload.attachments)) {
+          payload.attachments.forEach(file => {
+            addAttachment({
+              id: Date.now() + Math.floor(Math.random() * 1000),
+              logId: item.id,
+              fileName: file.fileName,
+              filePath: file.filePath,
+            });
+          });
+        }
+
         sendJson(res, 201, { message: 'created', item });
       } catch {
         sendJson(res, 400, { detail: 'invalid json' });
