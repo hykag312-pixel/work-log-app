@@ -1,10 +1,12 @@
 const http = require('http');
 const { URL } = require('url');
 const { logs, getNextId, addLog } = require('./dataStore');
+const { getUsers, getUserSummary } = require('./adminRoutes');
 
 const users = [
   { id: 1, name: '홍길동', role: 'admin' },
   { id: 2, name: '김철수', role: 'member' },
+  { id: 3, name: '박영희', role: 'member' },
 ];
 
 function sendJson(res, status, payload) {
@@ -33,7 +35,12 @@ const server = http.createServer((req, res) => {
   }
 
   if (req.method === 'GET' && url.pathname === '/users') {
-    sendJson(res, 200, { items: users });
+    sendJson(res, 200, getUsers());
+    return;
+  }
+
+  if (req.method === 'GET' && url.pathname === '/admin/summary') {
+    sendJson(res, 200, getUserSummary());
     return;
   }
 
