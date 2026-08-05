@@ -1,6 +1,6 @@
 const http = require('http');
 const { URL } = require('url');
-const { logs, getNextId, addLog } = require('./dataStore');
+const { logs, getNextId, addLog, reloadLogs } = require('./dataStore');
 const { getUsers, getUserSummary } = require('./adminRoutes');
 
 const users = [
@@ -45,6 +45,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (req.method === 'GET' && url.pathname === '/logs') {
+    reloadLogs();
     sendJson(res, 200, { items: logs });
     return;
   }

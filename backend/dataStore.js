@@ -1,15 +1,35 @@
-const logs = [
-  { id: 1, user: '홍길동', date: '2026-08-05', title: '업무 일지 예시', content: '프로젝트 기획 회의 진행' },
-  { id: 2, user: '김철수', date: '2026-08-05', title: '진행 상황 보고', content: '모듈 테스트 완료' },
-];
+const fs = require('fs');
+const path = require('path');
+
+const storagePath = path.join(__dirname, 'storage.json');
+let logs = [];
+
+function loadLogs() {
+  if (!fs.existsSync(storagePath)) {
+    fs.writeFileSync(storagePath, '[]', 'utf8');
+  }
+
+  const raw = fs.readFileSync(storagePath, 'utf8');
+  logs = JSON.parse(raw || '[]');
+}
+
+function saveLogs() {
+  fs.writeFileSync(storagePath, JSON.stringify(logs, null, 2), 'utf8');
+}
+
+loadLogs();
 
 module.exports = {
   logs,
   getNextId() {
-    return logs.length + 1;
+    return logs.length ? Math.max(...logs.map(item => item.id)) + 1 : 1;
   },
   addLog(item) {
     logs.push(item);
+    saveLogs();
     return item;
+  },
+  reloadLogs() {
+    loadLogs();
   },
 };
