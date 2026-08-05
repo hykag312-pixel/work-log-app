@@ -12,5 +12,19 @@
     "date": "2026-08-05",
     "title": "진행 상황 보고",
     "content": "모듈 테스트 완료"
+  },
+  {
+    "id": 3,
+    "user": "?????",
+    "date": "2026-08-05",
+    "title": "?? ?? ???",
+    "content": "??? ??? ??? ?"
+  },
+  {
+    "id": 4,
+    "user": "tester",
+    "date": "2026-08-05",
+    "title": "persist check",
+    "content": "should remain"
   }
 ]

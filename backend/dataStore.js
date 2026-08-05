@@ -17,10 +17,14 @@ function saveLogs() {
   fs.writeFileSync(storagePath, JSON.stringify(logs, null, 2), 'utf8');
 }
 
+function getLogs() {
+  return logs;
+}
+
 loadLogs();
 
 module.exports = {
-  logs,
+  getLogs,
   getNextId() {
     return logs.length ? Math.max(...logs.map(item => item.id)) + 1 : 1;
   },
